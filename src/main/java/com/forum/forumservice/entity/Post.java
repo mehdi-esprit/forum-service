@@ -25,7 +25,6 @@ public class Post {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @NotNull
     private UUID userId;
 
     @NotBlank

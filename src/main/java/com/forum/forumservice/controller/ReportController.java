@@ -1,5 +1,6 @@
 package com.forum.forumservice.controller;
 
+import com.forum.forumservice.dto.ReportRequestDTO;
 import com.forum.forumservice.entity.Report;
 import com.forum.forumservice.service.ReportService;
 import lombok.RequiredArgsConstructor;
@@ -19,8 +20,19 @@ public class ReportController {
 
     // 🔥 CREATE REPORT
     @PostMapping
-    public ResponseEntity<Report> createReport(@Valid @RequestBody Report report) {
-        return ResponseEntity.status(201).body(reportService.createReport(report));
+    public ResponseEntity<Report> createReport(
+            @RequestHeader("X-User-Id") UUID reporterId,
+            @Valid @RequestBody ReportRequestDTO requestDTO) {
+
+        // Transformation du DTO en Entité
+        Report report = new Report();
+        report.setPostId(requestDTO.getPostId());
+        report.setCommentId(requestDTO.getCommentId());
+        report.setReason(requestDTO.getReason());
+        report.setDescription(requestDTO.getDescription());
+
+        // Appel au service avec l'entité et l'ID du créateur
+        return ResponseEntity.status(201).body(reportService.createReport(report, reporterId));
     }
 
     // 🔥 GET ALL

@@ -17,13 +17,14 @@ public class ReportService {
     private final ReportRepository reportRepository;
 
     // 🔥 CREATE REPORT
-    public Report createReport(Report report) {
+    public Report createReport(Report report, UUID reporterId) { // ✅ Ajout de reporterId en paramètre
 
         // 🔥 validation : soit post soit comment
         if (report.getPostId() == null && report.getCommentId() == null) {
             throw new RuntimeException("Report must target a post or a comment");
         }
 
+        report.setReporterId(reporterId); // ✅ Sécurité : on force l'ID de l'utilisateur provenant du token
         report.setStatus(ReportStatus.PENDING);
         report.setCreatedAt(LocalDateTime.now());
 

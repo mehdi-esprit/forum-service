@@ -3,6 +3,6 @@ package com.forum.forumservice.enums;
 public enum PostStatus {
     DRAFT,
     PUBLISHED,
-    ARCHIVED,
-    DELETED // 🔥 IMPORTANT
+    DELETED,
+    PENDING // ✅ C'est cette ligne qui sauve ton projet !
 }

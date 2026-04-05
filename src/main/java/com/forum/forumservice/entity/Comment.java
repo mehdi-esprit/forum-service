@@ -48,7 +48,7 @@ public class Comment {
     @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
     @Builder.Default // 🔥 IMPORTANT avec Lombok
     private List<Comment> replies = new ArrayList<>();
-
+    private Integer likesCount = 0;
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
